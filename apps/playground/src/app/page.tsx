@@ -1,14 +1,30 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useMemo,
+} from 'react';
 import { LexicalComposer } from '@lexical/react/LexicalComposer';
 import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable';
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin';
 import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin';
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
-import { HeadingNode, QuoteNode, $createHeadingNode, $createQuoteNode } from '@lexical/rich-text';
-import { ListNode, ListItemNode, INSERT_UNORDERED_LIST_COMMAND, INSERT_ORDERED_LIST_COMMAND } from '@lexical/list';
+import {
+  HeadingNode,
+  QuoteNode,
+  $createHeadingNode,
+  $createQuoteNode,
+} from '@lexical/rich-text';
+import {
+  ListNode,
+  ListItemNode,
+  INSERT_UNORDERED_LIST_COMMAND,
+  INSERT_ORDERED_LIST_COMMAND,
+} from '@lexical/list';
 import { CodeNode, $createCodeNode } from '@lexical/code';
 import { HorizontalRuleNode } from '@lexical/react/LexicalHorizontalRuleNode';
 import {
@@ -26,9 +42,9 @@ import {
 } from 'lexical';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 
-// ============================================
-// Theme classes for Lexical
-// ============================================
+/* ============================================
+   Lexical Theme
+   ============================================ */
 const LEXICAL_THEME = {
   paragraph: 'eden-paragraph',
   heading: { h1: 'eden-h1', h2: 'eden-h2', h3: 'eden-h3' },
@@ -44,9 +60,9 @@ const LEXICAL_THEME = {
   },
 };
 
-// ============================================
-// Slash Commands definition
-// ============================================
+/* ============================================
+   Slash Commands
+   ============================================ */
 interface SlashCommand {
   icon: string;
   name: string;
@@ -61,7 +77,7 @@ function createSlashCommands(): SlashCommand[] {
     {
       icon: '📝',
       name: 'Paragraph',
-      description: 'Plain text',
+      description: 'Plain text block',
       group: 'blocks',
       keywords: ['text', 'paragraph', 'p'],
       action: (editor) => {
@@ -87,8 +103,7 @@ function createSlashCommands(): SlashCommand[] {
             if (nodes.length > 0) {
               const parent = nodes[0].getParent();
               if (parent) {
-                const heading = $createHeadingNode('h1');
-                parent.replace(heading);
+                parent.replace($createHeadingNode('h1'));
               }
             }
           }
@@ -109,8 +124,7 @@ function createSlashCommands(): SlashCommand[] {
             if (nodes.length > 0) {
               const parent = nodes[0].getParent();
               if (parent) {
-                const heading = $createHeadingNode('h2');
-                parent.replace(heading);
+                parent.replace($createHeadingNode('h2'));
               }
             }
           }
@@ -131,8 +145,7 @@ function createSlashCommands(): SlashCommand[] {
             if (nodes.length > 0) {
               const parent = nodes[0].getParent();
               if (parent) {
-                const heading = $createHeadingNode('h3');
-                parent.replace(heading);
+                parent.replace($createHeadingNode('h3'));
               }
             }
           }
@@ -141,8 +154,8 @@ function createSlashCommands(): SlashCommand[] {
     },
     {
       icon: '•',
-      name: 'Bulleted List',
-      description: 'Create a bulleted list',
+      name: 'Bullet List',
+      description: 'Unordered list',
       group: 'blocks',
       keywords: ['ul', 'bullet', 'unordered', 'list'],
       action: (editor) => {
@@ -152,7 +165,7 @@ function createSlashCommands(): SlashCommand[] {
     {
       icon: '1.',
       name: 'Numbered List',
-      description: 'Create a numbered list',
+      description: 'Ordered list',
       group: 'blocks',
       keywords: ['ol', 'number', 'ordered', 'list'],
       action: (editor) => {
@@ -169,8 +182,7 @@ function createSlashCommands(): SlashCommand[] {
         editor.update(() => {
           const selection = $getSelection();
           if ($isRangeSelection(selection)) {
-            const codeNode = $createCodeNode();
-            selection.insertNodes([codeNode]);
+            selection.insertNodes([$createCodeNode()]);
           }
         });
       },
@@ -185,8 +197,7 @@ function createSlashCommands(): SlashCommand[] {
         editor.update(() => {
           const selection = $getSelection();
           if ($isRangeSelection(selection)) {
-            const quoteNode = $createQuoteNode();
-            selection.insertNodes([quoteNode]);
+            selection.insertNodes([$createQuoteNode()]);
           }
         });
       },
@@ -198,7 +209,7 @@ function createSlashCommands(): SlashCommand[] {
       group: 'blocks',
       keywords: ['hr', 'divider', 'line', 'horizontal', 'separator'],
       action: () => {
-        // HorizontalRuleNode is handled via Lexical node system
+        /* Handled via Lexical node */
       },
     },
     {
@@ -212,7 +223,7 @@ function createSlashCommands(): SlashCommand[] {
     {
       icon: '✨',
       name: 'AI Rewrite',
-      description: 'Rewrite selected text',
+      description: 'Rewrite selection',
       group: 'ai',
       keywords: ['rewrite', 'ai', 'rephrase'],
       action: () => {},
@@ -220,7 +231,7 @@ function createSlashCommands(): SlashCommand[] {
     {
       icon: '✨',
       name: 'AI Polish',
-      description: 'Fix grammar & improve',
+      description: 'Fix & improve',
       group: 'ai',
       keywords: ['polish', 'ai', 'grammar', 'fix', 'improve'],
       action: () => {},
@@ -236,18 +247,32 @@ function createSlashCommands(): SlashCommand[] {
   ];
 }
 
-// ============================================
-// SVG Icons
-// ============================================
+/* ============================================
+   SVG Icons
+   ============================================ */
 const BoldIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" />
     <path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" />
   </svg>
 );
 
 const ItalicIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <line x1="19" y1="4" x2="10" y2="4" />
     <line x1="14" y1="20" x2="5" y2="20" />
     <line x1="15" y1="4" x2="9" y2="20" />
@@ -255,14 +280,28 @@ const ItalicIcon = () => (
 );
 
 const UnderlineIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3" />
     <line x1="4" y1="21" x2="20" y2="21" />
   </svg>
 );
 
 const StrikethroughIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M16 4H9a3 3 0 0 0-2.83 4" />
     <path d="M14 12a4 4 0 0 1 0 8H6" />
     <line x1="4" y1="12" x2="20" y2="12" />
@@ -270,38 +309,73 @@ const StrikethroughIcon = () => (
 );
 
 const CodeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <polyline points="16 18 22 12 16 6" />
     <polyline points="8 6 2 12 8 18" />
   </svg>
 );
 
 const LinkIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
   </svg>
 );
 
 const CloseIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <line x1="18" y1="6" x2="6" y2="18" />
     <line x1="6" y1="6" x2="18" y2="18" />
   </svg>
 );
 
 const SearchIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <circle cx="11" cy="11" r="8" />
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </svg>
 );
 
-// ============================================
-// Internal Plugins (useLexicalComposerContext)
-// ============================================
-
-function SelectionChangePlugin({ onSelectionChange }: { onSelectionChange: (editor: LexicalEditor) => void }) {
+/* ============================================
+   Internal Plugins
+   ============================================ */
+function SelectionChangePlugin({
+  onSelectionChange,
+}: {
+  onSelectionChange: (editor: LexicalEditor) => void;
+}) {
   const [editor] = useLexicalComposerContext();
 
   useEffect(() => {
@@ -311,14 +385,18 @@ function SelectionChangePlugin({ onSelectionChange }: { onSelectionChange: (edit
         onSelectionChange(editor);
         return false;
       },
-      COMMAND_PRIORITY_LOW
+      COMMAND_PRIORITY_LOW,
     );
   }, [editor, onSelectionChange]);
 
   return null;
 }
 
-function EditorRefPlugin({ onEditor }: { onEditor: (editor: LexicalEditor) => void }) {
+function EditorRefPlugin({
+  onEditor,
+}: {
+  onEditor: (editor: LexicalEditor) => void;
+}) {
   const [editor] = useLexicalComposerContext();
 
   useEffect(() => {
@@ -328,28 +406,27 @@ function EditorRefPlugin({ onEditor }: { onEditor: (editor: LexicalEditor) => vo
   return null;
 }
 
-function SlashKeyPlugin({ onOpen }: { onOpen: (position: { top: number; left: number }) => void }) {
+function SlashKeyPlugin({
+  onOpen,
+}: {
+  onOpen: (position: { top: number; left: number }) => void;
+}) {
   const [editor] = useLexicalComposerContext();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === '/') {
-        // Small delay to let "/" be inserted, then get caret position
         setTimeout(() => {
           const domSelection = window.getSelection();
           if (domSelection && domSelection.rangeCount > 0) {
             const range = domSelection.getRangeAt(0);
             const rect = range.getBoundingClientRect();
-            onOpen({
-              top: rect.bottom + 8,
-              left: rect.left,
-            });
+            onOpen({ top: rect.bottom + 8, left: rect.left });
           }
         }, 10);
       }
     };
 
-    // Listen on the editor's root element
     const rootElement = editor.getRootElement();
     if (rootElement) {
       rootElement.addEventListener('keydown', handleKeyDown);
@@ -360,9 +437,9 @@ function SlashKeyPlugin({ onOpen }: { onOpen: (position: { top: number; left: nu
   return null;
 }
 
-// ============================================
-// Floating Toolbar Component
-// ============================================
+/* ============================================
+   Floating Toolbar
+   ============================================ */
 function FloatingToolbar({
   editor,
   isBold,
@@ -407,16 +484,18 @@ function FloatingToolbar({
         }
         return false;
       },
-      COMMAND_PRIORITY_LOW
+      COMMAND_PRIORITY_LOW,
     );
   }, [editor]);
 
-  // Close AI menu on click outside
   useEffect(() => {
     if (!showAIMenu) return;
     const handler = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (!target.closest('.eden-ai-menu') && !target.closest('.eden-toolbar-ai-btn')) {
+      if (
+        !target.closest('.eden-ai-menu') &&
+        !target.closest('.eden-toolbar-ai-btn')
+      ) {
         setShowAIMenu(false);
       }
     };
@@ -428,7 +507,7 @@ function FloatingToolbar({
     (format: TextFormatType) => {
       editor.dispatchCommand(FORMAT_TEXT_COMMAND, format);
     },
-    [editor]
+    [editor],
   );
 
   const aiCommands = [
@@ -486,10 +565,7 @@ function FloatingToolbar({
         >
           <CodeIcon />
         </button>
-        <button
-          className="eden-toolbar-btn"
-          title="Link"
-        >
+        <button className="eden-toolbar-btn" title="Link">
           <LinkIcon />
         </button>
         <div className="eden-toolbar-divider" />
@@ -528,9 +604,9 @@ function FloatingToolbar({
   );
 }
 
-// ============================================
-// Slash Command Menu Component
-// ============================================
+/* ============================================
+   Slash Command Menu
+   ============================================ */
 function SlashMenu({
   editor,
   position,
@@ -553,21 +629,18 @@ function SlashMenu({
       (cmd) =>
         cmd.name.toLowerCase().includes(q) ||
         cmd.description.toLowerCase().includes(q) ||
-        cmd.keywords.some((kw) => kw.includes(q))
+        cmd.keywords.some((kw) => kw.includes(q)),
     );
   }, [commands, query]);
 
-  // Reset selection when filter changes
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
 
-  // Focus input on mount
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  // Keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       switch (e.key) {
@@ -592,10 +665,9 @@ function SlashMenu({
           break;
       }
     },
-    [filtered, selectedIndex, editor, onClose]
+    [filtered, selectedIndex, editor, onClose],
   );
 
-  // Scroll selected item into view
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -605,7 +677,6 @@ function SlashMenu({
     }
   }, [selectedIndex]);
 
-  // Click outside to close
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -619,7 +690,6 @@ function SlashMenu({
 
   const blockCommands = filtered.filter((c) => c.group === 'blocks');
   const aiCommands = filtered.filter((c) => c.group === 'ai');
-
   let globalIndex = 0;
 
   return (
@@ -659,7 +729,9 @@ function SlashMenu({
                   <span className="eden-slash-item-icon">{cmd.icon}</span>
                   <div className="eden-slash-item-text">
                     <div className="eden-slash-item-name">{cmd.name}</div>
-                    <div className="eden-slash-item-desc">{cmd.description}</div>
+                    <div className="eden-slash-item-desc">
+                      {cmd.description}
+                    </div>
                   </div>
                 </button>
               );
@@ -684,7 +756,9 @@ function SlashMenu({
                   <span className="eden-slash-item-icon">{cmd.icon}</span>
                   <div className="eden-slash-item-text">
                     <div className="eden-slash-item-name">{cmd.name}</div>
-                    <div className="eden-slash-item-desc">{cmd.description}</div>
+                    <div className="eden-slash-item-desc">
+                      {cmd.description}
+                    </div>
                   </div>
                 </button>
               );
@@ -692,7 +766,14 @@ function SlashMenu({
           </>
         )}
         {filtered.length === 0 && (
-          <div style={{ padding: '16px', textAlign: 'center', color: 'var(--eden-text-tertiary)', fontSize: 13 }}>
+          <div
+            style={{
+              padding: '16px',
+              textAlign: 'center',
+              color: 'var(--eden-text-tertiary)',
+              fontSize: 13,
+            }}
+          >
             No commands found
           </div>
         )}
@@ -701,9 +782,9 @@ function SlashMenu({
   );
 }
 
-// ============================================
-// AI Overlay Component
-// ============================================
+/* ============================================
+   AI Overlay
+   ============================================ */
 function AIOverlay({
   visible,
   command,
@@ -722,9 +803,7 @@ function AIOverlay({
   const outputRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Simulate streaming AI output
   const startStream = useCallback(() => {
-    // Clear any existing stream
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
@@ -733,9 +812,9 @@ function AIOverlay({
 
     const demoTexts: Record<string, string> = {
       rewrite: `Here is the rewritten version of your text:\n\nThe content has been rephrased for better clarity and flow. In production, this would send your text to an AI API and stream back a professionally rewritten version.`,
-      polish: `Polished version:\n\nThe text has been refined for clarity, grammar, and style. In production, this would connect to your configured AI provider to actually improve the writing with proper corrections and enhancements.`,
-      translate: `Translated (demo):\n\n[Translation would appear here in the target language]\n\nConfigure your AI API key to enable real translation capabilities across multiple languages.`,
-      expand: `Expanded version:\n\n${selectedText}\n\n[Additional context, examples, and supporting details have been generated by the AI to expand on the original text while maintaining its core meaning.]`,
+      polish: `Polished version:\n\nThe text has been refined for clarity, grammar, and style. In production, this would connect to your configured AI provider to actually improve the writing.`,
+      translate: `Translated (demo):\n\n[Translation would appear here in the target language]\n\nConfigure your AI API key to enable real translation capabilities.`,
+      expand: `Expanded version:\n\n${selectedText}\n\n[Additional context, examples, and supporting details have been generated by the AI to expand on the original text.]`,
       summarize: `Summary:\n\n[A concise summary of the selected text has been generated, capturing the key points in a brief, digestible format.]`,
     };
 
@@ -785,8 +864,12 @@ function AIOverlay({
         </button>
       </div>
       <div className="eden-ai-overlay-body">
-        <div className="eden-ai-prompt-label">{commandLabels[command] || 'Processing'}</div>
-        <div className="eden-ai-prompt-box">{selectedText || '(no text selected)'}</div>
+        <div className="eden-ai-prompt-label">
+          {commandLabels[command] || 'Processing'}
+        </div>
+        <div className="eden-ai-prompt-box">
+          {selectedText || '(no text selected)'}
+        </div>
         <div className="eden-ai-output-label">Output</div>
         <div className="eden-ai-output" ref={outputRef}>
           {output}
@@ -816,11 +899,11 @@ function AIOverlay({
   );
 }
 
-// ============================================
-// Status Bar Component
-// ============================================
+/* ============================================
+   Status Bar
+   ============================================ */
 function StatusBar({ editorState }: { editorState: EditorState | null }) {
-  const [stats, setStats] = useState({ words: 0, chars: 0, paragraphs: 0 });
+  const [stats, setStats] = useState({ words: 0, paragraphs: 0 });
 
   useEffect(() => {
     if (!editorState) return;
@@ -828,9 +911,8 @@ function StatusBar({ editorState }: { editorState: EditorState | null }) {
       const root = $getRoot();
       const text = root.getTextContent();
       const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-      const chars = text.length;
       const paragraphs = root.getChildrenSize();
-      setStats({ words, chars, paragraphs });
+      setStats({ words, paragraphs });
     });
   }, [editorState]);
 
@@ -838,21 +920,25 @@ function StatusBar({ editorState }: { editorState: EditorState | null }) {
     <div className="eden-statusbar">
       <span>{stats.words} words</span>
       <span className="sep">·</span>
-      <span>{stats.chars} characters</span>
-      <span className="sep">·</span>
       <span>{stats.paragraphs} paragraphs</span>
+      <span className="sep">·</span>
+      <span>⌘B bold</span>
+      <span className="sep">·</span>
+      <span>⌘I italic</span>
     </div>
   );
 }
 
-// ============================================
-// Main Page Component
-// ============================================
+/* ============================================
+   Main Page
+   ============================================ */
 export default function PlaygroundPage() {
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [apiKey, setApiKey] = useState('');
   const [showApiInput, setShowApiInput] = useState(false);
-  const [editorInstance, setEditorInstance] = useState<LexicalEditor | null>(null);
+  const [editorInstance, setEditorInstance] = useState<LexicalEditor | null>(
+    null,
+  );
   const [editorState, setEditorState] = useState<EditorState | null>(null);
 
   // Format state
@@ -862,18 +948,21 @@ export default function PlaygroundPage() {
   const [isStrikethrough, setIsStrikethrough] = useState(false);
   const [isCode, setIsCode] = useState(false);
 
-  // Slash menu state
+  // Slash menu
   const [slashMenuOpen, setSlashMenuOpen] = useState(false);
   const [slashMenuPos, setSlashMenuPos] = useState({ top: 0, left: 0 });
 
-  // AI overlay state
+  // AI overlay
   const [aiOverlayVisible, setAiOverlayVisible] = useState(false);
   const [aiCommand, setAiCommand] = useState('');
   const [selectedText, setSelectedText] = useState('');
 
-  // Load saved theme and API key
+  // Load saved theme
   useEffect(() => {
-    const savedTheme = localStorage.getItem('eden-theme') as 'light' | 'dark' | null;
+    const savedTheme = localStorage.getItem('eden-theme') as
+      | 'light'
+      | 'dark'
+      | null;
     if (savedTheme) setTheme(savedTheme);
     const savedKey = localStorage.getItem('eden-api-key');
     if (savedKey) setApiKey(savedKey);
@@ -892,7 +981,7 @@ export default function PlaygroundPage() {
     setShowApiInput(false);
   }, [apiKey]);
 
-  // Track format state on selection change
+  // Track format state
   const handleSelectionChange = useCallback((editor: LexicalEditor) => {
     editor.getEditorState().read(() => {
       const selection = $getSelection();
@@ -902,20 +991,16 @@ export default function PlaygroundPage() {
         setIsUnderline(selection.hasFormat('underline'));
         setIsStrikethrough(selection.hasFormat('strikethrough'));
         setIsCode(selection.hasFormat('code'));
-
-        const text = selection.getTextContent();
-        setSelectedText(text);
+        setSelectedText(selection.getTextContent());
       }
     });
   }, []);
 
-  // Handle AI command from toolbar
   const handleAICommand = useCallback((cmd: string) => {
     setAiCommand(cmd);
     setAiOverlayVisible(true);
   }, []);
 
-  // Accept AI output
   const handleAcceptAI = useCallback(
     (text: string) => {
       if (editorInstance && text) {
@@ -928,7 +1013,7 @@ export default function PlaygroundPage() {
       }
       setAiOverlayVisible(false);
     },
-    [editorInstance]
+    [editorInstance],
   );
 
   // Editor config
@@ -936,10 +1021,18 @@ export default function PlaygroundPage() {
     () => ({
       namespace: 'EdenPlayground',
       theme: LEXICAL_THEME,
-      nodes: [HeadingNode, QuoteNode, ListNode, ListItemNode, CodeNode, HorizontalRuleNode],
+      nodes: [
+        HeadingNode,
+        QuoteNode,
+        ListNode,
+        ListItemNode,
+        CodeNode,
+        HorizontalRuleNode,
+      ],
       onError: (error: Error) => console.error('Lexical error:', error),
       editorState: (editor: LexicalEditor) => {
         const root = $getRoot();
+
         const p1 = $createParagraphNode();
         const t1 = $createTextNode('Welcome to Eden Editor');
         t1.toggleFormat('bold');
@@ -951,7 +1044,11 @@ export default function PlaygroundPage() {
         root.append(p2);
 
         const p3 = $createParagraphNode();
-        p3.append($createTextNode('An AI-native rich text editor built on Lexical. Start typing to explore...'));
+        p3.append(
+          $createTextNode(
+            'An AI-native rich text editor built on Lexical. Start typing to explore...',
+          ),
+        );
         root.append(p3);
 
         const p4 = $createParagraphNode();
@@ -965,7 +1062,9 @@ export default function PlaygroundPage() {
         root.append(p5);
 
         const p6 = $createParagraphNode();
-        p6.append($createTextNode('Select text to see the floating toolbar'));
+        p6.append(
+          $createTextNode('Select text to see the floating toolbar'),
+        );
         root.append(p6);
 
         const p7 = $createParagraphNode();
@@ -977,7 +1076,7 @@ export default function PlaygroundPage() {
         root.append(p8);
       },
     }),
-    []
+    [],
   );
 
   return (
@@ -996,7 +1095,9 @@ export default function PlaygroundPage() {
                   editorState.read(() => {
                     text = $getRoot().getTextContent();
                   });
-                  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                  const words = text.trim()
+                    ? text.trim().split(/\s+/).length
+                    : 0;
                   return `${words} words`;
                 })()
               : '0 words'}
@@ -1004,7 +1105,9 @@ export default function PlaygroundPage() {
           <button
             className="eden-header-btn"
             onClick={toggleTheme}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={
+              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            }
           >
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
@@ -1023,18 +1126,25 @@ export default function PlaygroundPage() {
         <div className="eden-editor-wrapper">
           <div className="eden-editor-inner">
             <RichTextPlugin
-              contentEditable={<ContentEditable className="eden-editor" />}
-              placeholder={<div className="eden-placeholder">Type &apos;/&apos; for commands...</div>}
+              contentEditable={
+                <ContentEditable className="eden-editor" />
+              }
+              placeholder={
+                <div className="eden-placeholder">
+                  Type &apos;/&apos; for commands...
+                </div>
+              }
               ErrorBoundary={LexicalErrorBoundary}
             />
             <HistoryPlugin />
             <OnChangePlugin
-              onChange={(state, editor) => {
+              onChange={(state) => {
                 setEditorState(state);
-                handleSelectionChange(editor);
               }}
             />
-            <SelectionChangePlugin onSelectionChange={handleSelectionChange} />
+            <SelectionChangePlugin
+              onSelectionChange={handleSelectionChange}
+            />
             <EditorRefPlugin onEditor={setEditorInstance} />
             <SlashKeyPlugin
               onOpen={(pos) => {
@@ -1082,10 +1192,18 @@ export default function PlaygroundPage() {
 
       {/* API Key Modal */}
       {showApiInput && (
-        <div className="eden-modal-backdrop" onClick={() => setShowApiInput(false)}>
-          <div className="eden-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="eden-modal-backdrop"
+          onClick={() => setShowApiInput(false)}
+        >
+          <div
+            className="eden-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h3>AI Provider Configuration</h3>
-            <p>Enter your OpenAI-compatible API key to enable AI features.</p>
+            <p>
+              Enter your OpenAI-compatible API key to enable AI features.
+            </p>
             <div className="eden-input-group">
               <input
                 type="password"
@@ -1100,7 +1218,8 @@ export default function PlaygroundPage() {
               </button>
             </div>
             <p className="eden-modal-hint">
-              Supports OpenAI, Azure OpenAI, and any OpenAI-compatible API. Key is stored locally in your browser.
+              Supports OpenAI, Azure OpenAI, and any OpenAI-compatible API.
+              Key is stored locally in your browser.
             </p>
           </div>
         </div>
