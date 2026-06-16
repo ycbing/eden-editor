@@ -28,7 +28,7 @@ import {
   INSERT_ORDERED_LIST_COMMAND,
 } from '@lexical/list';
 import { CodeNode, $createCodeNode } from '@lexical/code';
-import { HorizontalRuleNode } from '@lexical/react/LexicalHorizontalRuleNode';
+import { HorizontalRuleNode, INSERT_HORIZONTAL_RULE_COMMAND } from '@lexical/react/LexicalHorizontalRuleNode';
 import {
   LexicalEditor,
   EditorState,
@@ -74,10 +74,12 @@ interface SlashCommand {
   action: (editor: LexicalEditor) => void;
 }
 
-function createSlashCommands(): SlashCommand[] {
+function createSlashCommands(
+  onAICommand?: (cmd: string) => void,
+): SlashCommand[] {
   return [
     {
-      icon: '📝',
+      icon: 'paragraph',
       name: 'Paragraph',
       description: 'Plain text block',
       group: 'blocks',
@@ -92,7 +94,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '🅰️',
+      icon: 'h1',
       name: 'Heading 1',
       description: 'Large section heading',
       group: 'blocks',
@@ -113,7 +115,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '🅱️',
+      icon: 'h2',
       name: 'Heading 2',
       description: 'Medium section heading',
       group: 'blocks',
@@ -134,7 +136,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '🅲',
+      icon: 'h3',
       name: 'Heading 3',
       description: 'Small section heading',
       group: 'blocks',
@@ -155,7 +157,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '•',
+      icon: 'bullet',
       name: 'Bullet List',
       description: 'Unordered list',
       group: 'blocks',
@@ -165,7 +167,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '1.',
+      icon: 'numbered',
       name: 'Numbered List',
       description: 'Ordered list',
       group: 'blocks',
@@ -175,7 +177,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '⌨️',
+      icon: 'code',
       name: 'Code Block',
       description: 'Code snippet',
       group: 'blocks',
@@ -190,7 +192,7 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '❝',
+      icon: 'quote',
       name: 'Quote',
       description: 'Blockquote',
       group: 'blocks',
@@ -205,46 +207,46 @@ function createSlashCommands(): SlashCommand[] {
       },
     },
     {
-      icon: '—',
+      icon: 'divider',
       name: 'Divider',
       description: 'Horizontal line',
       group: 'blocks',
       keywords: ['hr', 'divider', 'line', 'horizontal', 'separator'],
-      action: () => {
-        /* Handled via Lexical node */
+      action: (editor) => {
+        editor.dispatchCommand(INSERT_HORIZONTAL_RULE_COMMAND, undefined);
       },
     },
     {
-      icon: '✨',
+      icon: 'ai',
       name: 'AI Continue',
-      description: 'Continue writing',
+      description: 'Continue writing with AI',
       group: 'ai',
       keywords: ['continue', 'ai', 'write', 'more'],
-      action: () => {},
+      action: () => { onAICommand?.('continue'); },
     },
     {
-      icon: '✨',
+      icon: 'ai',
       name: 'AI Rewrite',
-      description: 'Rewrite selection',
+      description: 'Rewrite selection with AI',
       group: 'ai',
       keywords: ['rewrite', 'ai', 'rephrase'],
-      action: () => {},
+      action: () => { onAICommand?.('rewrite'); },
     },
     {
-      icon: '✨',
+      icon: 'ai',
       name: 'AI Polish',
-      description: 'Fix & improve',
+      description: 'Fix grammar & improve clarity',
       group: 'ai',
       keywords: ['polish', 'ai', 'grammar', 'fix', 'improve'],
-      action: () => {},
+      action: () => { onAICommand?.('polish'); },
     },
     {
-      icon: '✨',
+      icon: 'ai',
       name: 'AI Translate',
-      description: 'Translate text',
+      description: 'Translate to another language',
       group: 'ai',
       keywords: ['translate', 'ai', 'language'],
-      action: () => {},
+      action: () => { onAICommand?.('translate'); },
     },
   ];
 }
@@ -369,6 +371,63 @@ const SearchIcon = () => (
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </svg>
 );
+
+/* Slash Command Icons — SVG per block type */
+const SlashCommandIcons: Record<string, () => React.ReactNode> = {
+  paragraph: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M13 4v16"/><path d="M17 4v16"/><path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/>
+    </svg>
+  ),
+  h1: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="m17 12 3-2v8"/>
+    </svg>
+  ),
+  h2: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1"/>
+    </svg>
+  ),
+  h3: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2"/><path d="M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2"/>
+    </svg>
+  ),
+  bullet: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+      <circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>
+    </svg>
+  ),
+  numbered: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/>
+      <path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>
+    </svg>
+  ),
+  code: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </svg>
+  ),
+  quote: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/>
+      <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/>
+    </svg>
+  ),
+  divider: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="2" y1="12" x2="22" y2="12"/>
+    </svg>
+  ),
+  ai: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+    </svg>
+  ),
+};
 
 /* ============================================
    Internal Plugins
@@ -513,11 +572,11 @@ function FloatingToolbar({
   );
 
   const aiCommands = [
-    { cmd: 'rewrite', label: '✏️ Rewrite' },
-    { cmd: 'polish', label: '✨ Polish' },
-    { cmd: 'translate', label: '🌐 Translate' },
-    { cmd: 'expand', label: '📈 Expand' },
-    { cmd: 'summarize', label: '📉 Summarize' },
+    { cmd: 'rewrite', label: 'Rewrite' },
+    { cmd: 'polish', label: 'Polish' },
+    { cmd: 'translate', label: 'Translate' },
+    { cmd: 'expand', label: 'Expand' },
+    { cmd: 'summarize', label: 'Summarize' },
   ];
 
   return (
@@ -613,16 +672,18 @@ function SlashMenu({
   editor,
   position,
   onClose,
+  onAICommand,
 }: {
   editor: LexicalEditor;
   position: { top: number; left: number };
   onClose: () => void;
+  onAICommand?: (cmd: string) => void;
 }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const commands = useMemo(() => createSlashCommands(), []);
+  const commands = useMemo(() => createSlashCommands(onAICommand), [onAICommand]);
 
   const filtered = useMemo(() => {
     if (!query) return commands;
@@ -728,7 +789,7 @@ function SlashMenu({
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
                 >
-                  <span className="eden-slash-item-icon">{cmd.icon}</span>
+                  <span className="eden-slash-item-icon">{SlashCommandIcons[cmd.icon]?.() || cmd.icon}</span>
                   <div className="eden-slash-item-text">
                     <div className="eden-slash-item-name">{cmd.name}</div>
                     <div className="eden-slash-item-desc">
@@ -755,7 +816,7 @@ function SlashMenu({
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
                 >
-                  <span className="eden-slash-item-icon">{cmd.icon}</span>
+                  <span className="eden-slash-item-icon">{SlashCommandIcons[cmd.icon]?.() || cmd.icon}</span>
                   <div className="eden-slash-item-text">
                     <div className="eden-slash-item-name">{cmd.name}</div>
                     <div className="eden-slash-item-desc">
@@ -1208,7 +1269,27 @@ export default function PlaygroundPage() {
           <SlashMenu
             editor={editorInstance}
             position={slashMenuPos}
-            onClose={() => setSlashMenuOpen(false)}
+            onClose={() => {
+              setSlashMenuOpen(false);
+              // Delete the '/' character that triggered the menu
+              editorInstance.update(() => {
+                const selection = $getSelection();
+                if ($isRangeSelection(selection)) {
+                  const node = selection.anchor.getNode();
+                  const text = node.getTextContent();
+                  const offset = selection.anchor.offset;
+                  if (offset > 0 && text[offset - 1] === '/') {
+                    selection.anchor.set(node.getKey(), offset - 1, 'text');
+                    selection.focus.set(node.getKey(), offset, 'text');
+                    selection.deleteCharacter(true);
+                  }
+                }
+              });
+            }}
+            onAICommand={(cmd) => {
+              setSlashMenuOpen(false);
+              handleAICommand(cmd);
+            }}
           />
         )}
       </LexicalComposer>
