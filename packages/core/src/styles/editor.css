@@ -1,0 +1,206 @@
+/* Eden Editor — Core Styles */
+
+/* ============================================
+   CSS Variables — Theme System
+   ============================================ */
+
+.eden-editor-root,
+[data-theme='light'] {
+  --eden-color-bg: #ffffff;
+  --eden-color-bg-secondary: #f8f9fa;
+  --eden-color-bg-hover: #f1f3f5;
+  --eden-color-bg-active: #e9ecef;
+  --eden-color-text: #212529;
+  --eden-color-text-secondary: #868e96;
+  --eden-color-text-placeholder: #adb5bd;
+  --eden-color-border: #dee2e6;
+  --eden-color-border-focus: #4c6ef5;
+  --eden-color-accent: #4c6ef5;
+  --eden-color-accent-hover: #364fc7;
+  --eden-color-danger: #fa5252;
+  --eden-color-success: #40c057;
+  --eden-color-warning: #fab005;
+  --eden-color-code-bg: #f1f3f5;
+  --eden-color-quote-bg: #f8f0fc;
+  --eden-color-quote-border: #be4bdb;
+  --eden-radius-sm: 4px;
+  --eden-radius-md: 8px;
+  --eden-radius-lg: 12px;
+  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --eden-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --eden-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --eden-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --eden-font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, monospace;
+  --eden-font-size-sm: 0.875rem;
+  --eden-font-size-base: 1rem;
+  --eden-font-size-lg: 1.125rem;
+  --eden-font-size-xl: 1.5rem;
+  --eden-font-size-2xl: 2rem;
+  --eden-spacing-xs: 4px;
+  --eden-spacing-sm: 8px;
+  --eden-spacing-md: 16px;
+  --eden-spacing-lg: 24px;
+  --eden-spacing-xl: 32px;
+  --eden-line-height: 1.7;
+  --eden-toolbar-height: 40px;
+}
+
+[data-theme='dark'] {
+  --eden-color-bg: #1a1b1e;
+  --eden-color-bg-secondary: #25262b;
+  --eden-color-bg-hover: #2c2e33;
+  --eden-color-bg-active: #373a40;
+  --eden-color-text: #c1c2c5;
+  --eden-color-text-secondary: #73757a;
+  --eden-color-text-placeholder: #5c5f66;
+  --eden-color-border: #2c2e33;
+  --eden-color-border-focus: #748ffc;
+  --eden-color-accent: #748ffc;
+  --eden-color-accent-hover: #5c7cfa;
+  --eden-color-danger: #ff6b6b;
+  --eden-color-success: #51cf66;
+  --eden-color-warning: #ffd43b;
+  --eden-color-code-bg: #2c2e33;
+  --eden-color-quote-bg: #2b2130;
+  --eden-color-quote-border: #cc5de8;
+  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --eden-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --eden-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   Editor Container
+   ============================================ */
+
+.eden-editor-root {
+  font-family: var(--eden-font-sans);
+  font-size: var(--eden-font-size-base);
+  line-height: var(--eden-line-height);
+  color: var(--eden-color-text);
+  background: var(--eden-color-bg);
+  border: 1px solid var(--eden-color-border);
+  border-radius: var(--eden-radius-md);
+  padding: var(--eden-spacing-md);
+  min-height: 300px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.eden-editor-root:focus-within {
+  border-color: var(--eden-color-border-focus);
+  box-shadow: 0 0 0 3px rgba(76, 110, 245, 0.1);
+}
+
+.eden-editor-root:focus-within[data-theme='dark'] {
+  box-shadow: 0 0 0 3px rgba(116, 143, 252, 0.15);
+}
+
+/* ============================================
+   Content Styles — Lexical Editor Classes
+   ============================================ */
+
+.eden-editor-root [class*='Paragraph__content'] {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.eden-editor-root [class*='Heading__h1'] {
+  font-size: var(--eden-font-size-2xl);
+  font-weight: 700;
+  margin: var(--eden-spacing-lg) 0 var(--eden-spacing-sm);
+  line-height: 1.3;
+}
+
+.eden-editor-root [class*='Heading__h2'] {
+  font-size: var(--eden-font-size-xl);
+  font-weight: 600;
+  margin: var(--eden-spacing-lg) 0 var(--eden-spacing-sm);
+  line-height: 1.4;
+}
+
+.eden-editor-root [class*='Heading__h3'] {
+  font-size: var(--eden-font-size-lg);
+  font-weight: 600;
+  margin: var(--eden-spacing-md) 0 var(--eden-spacing-xs);
+  line-height: 1.4;
+}
+
+.eden-editor-root [class*='Quote__content'] {
+  border-left: 3px solid var(--eden-color-quote-border);
+  background: var(--eden-color-quote-bg);
+  padding: var(--eden-spacing-sm) var(--eden-spacing-md);
+  margin: var(--eden-spacing-sm) 0;
+  border-radius: 0 var(--eden-radius-sm) var(--eden-radius-sm) 0;
+  font-style: italic;
+}
+
+.eden-editor-root [class*='Code__root'] {
+  background: var(--eden-color-code-bg);
+  font-family: var(--eden-font-mono);
+  font-size: var(--eden-font-size-sm);
+  padding: var(--eden-spacing-sm) var(--eden-spacing-md);
+  border-radius: var(--eden-radius-sm);
+  margin: var(--eden-spacing-sm) 0;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.eden-editor-root [class*='HorizontalRule__root'] {
+  border: none;
+  border-top: 1px solid var(--eden-color-border);
+  margin: var(--eden-spacing-md) 0;
+}
+
+/* List styles */
+.eden-editor-root [class*='List__ul'] {
+  list-style-type: disc;
+  padding-left: var(--eden-spacing-lg);
+  margin: var(--eden-spacing-xs) 0;
+}
+
+.eden-editor-root [class*='List__ol'] {
+  list-style-type: decimal;
+  padding-left: var(--eden-spacing-lg);
+  margin: var(--eden-spacing-xs) 0;
+}
+
+.eden-editor-root [class*='List__listitem'] {
+  margin: 2px 0;
+}
+
+/* Text formatting */
+.eden-editor-root [class*='textBold'] {
+  font-weight: 700;
+}
+
+.eden-editor-root [class*='textItalic'] {
+  font-style: italic;
+}
+
+.eden-editor-root [class*='textUnderline'] {
+  text-decoration: underline;
+}
+
+.eden-editor-root [class*='textStrikethrough'] {
+  text-decoration: line-through;
+}
+
+/* Placeholder */
+.eden-editor-root [class*='Placeholder__root'] {
+  color: var(--eden-color-text-placeholder);
+  position: absolute;
+  top: var(--eden-spacing-md);
+  left: var(--eden-spacing-md);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
+
+/* Selection */
+.eden-editor-root ::selection {
+  background: rgba(76, 110, 245, 0.2);
+}
+
+.eden-editor-root[data-theme='dark'] ::selection {
+  background: rgba(116, 143, 252, 0.25);
+}

@@ -1,0 +1,68 @@
+/* BubbleToolbar styles */
+
+.eden-bubble-toolbar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  background: var(--eden-color-bg, #ffffff);
+  border: 1px solid var(--eden-color-border, #dee2e6);
+  border-radius: var(--eden-radius-md, 8px);
+  box-shadow: var(--eden-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.eden-bubble-toolbar.eden-bubble-toolbar-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.eden-bubble-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--eden-radius-sm, 4px);
+  background: transparent;
+  color: var(--eden-color-text, #212529);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.eden-bubble-btn:hover {
+  background: var(--eden-color-bg-hover, #f1f3f5);
+}
+
+.eden-bubble-btn.active {
+  background: var(--eden-color-bg-active, #e9ecef);
+  color: var(--eden-color-accent, #4c6ef5);
+}
+
+.eden-bubble-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Arrow/caret */
+.eden-bubble-toolbar::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--eden-color-bg, #ffffff);
+  border-right: 1px solid var(--eden-color-border, #dee2e6);
+  border-bottom: 1px solid var(--eden-color-border, #dee2e6);
+}

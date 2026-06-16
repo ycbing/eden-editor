@@ -1,0 +1,52 @@
+{
+  "name": "@eden-ui/core",
+  "version": "0.1.0",
+  "description": "Eden Editor Core — Lexical wrapper and block editor extensions",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./styles": "./dist/styles/editor.css"
+  },
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "lexical": ">=0.17.0",
+    "@lexical/rich-text": ">=0.17.0",
+    "@lexical/code": ">=0.17.0",
+    "@lexical/list": ">=0.17.0",
+    "@lexical/react": ">=0.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "lexical": "^0.27.0",
+    "@lexical/rich-text": "^0.27.0",
+    "@lexical/code": "^0.27.0",
+    "@lexical/list": "^0.27.0",
+    "@lexical/react": "^0.27.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ycbing/eden-editor",
+    "directory": "packages/core"
+  },
+  "keywords": ["editor", "lexical", "block-editor", "rich-text"]
+}

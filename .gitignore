@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.turbo/
+.next/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Test
+coverage/
+
+# Misc
+*.log
+npm-debug.log*
+pnpm-debug.log*

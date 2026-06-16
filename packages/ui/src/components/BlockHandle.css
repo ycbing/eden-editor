@@ -1,0 +1,78 @@
+/* BlockHandle styles */
+
+.eden-block-handle {
+  position: absolute;
+  left: -40px;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+
+/* Show on parent hover */
+.eden-block-handle:hover,
+*:hover > .eden-block-handle {
+  opacity: 1;
+}
+
+.eden-block-handle-drag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--eden-radius-sm, 4px);
+  background: transparent;
+  color: var(--eden-color-text-secondary, #868e96);
+  cursor: grab;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.eden-block-handle-drag:hover {
+  background: var(--eden-color-bg-hover, #f1f3f5);
+  color: var(--eden-color-text, #212529);
+}
+
+.eden-block-handle-drag:active {
+  cursor: grabbing;
+}
+
+.eden-block-handle-menu {
+  display: flex;
+  flex-direction: column;
+  background: var(--eden-color-bg, #ffffff);
+  border: 1px solid var(--eden-color-border, #dee2e6);
+  border-radius: var(--eden-radius-sm, 4px);
+  box-shadow: var(--eden-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+  overflow: hidden;
+  min-width: 120px;
+}
+
+.eden-block-handle-menu-item {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--eden-color-text, #212529);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.eden-block-handle-menu-item:hover {
+  background: var(--eden-color-bg-hover, #f1f3f5);
+}
+
+.eden-block-handle-menu-item-danger {
+  color: var(--eden-color-danger, #fa5252);
+}
+
+.eden-block-handle-menu-item-danger:hover {
+  background: rgba(250, 82, 82, 0.1);
+}

@@ -1,0 +1,69 @@
+/* Eden UI — Base styles and theme variables */
+
+/* ============================================
+   Theme CSS Variables
+   ============================================ */
+
+:root,
+[data-eden-theme='light'],
+.eden-light {
+  --eden-color-bg: #ffffff;
+  --eden-color-bg-secondary: #f8f9fa;
+  --eden-color-bg-hover: #f1f3f5;
+  --eden-color-bg-active: #e9ecef;
+  --eden-color-text: #212529;
+  --eden-color-text-secondary: #868e96;
+  --eden-color-text-placeholder: #adb5bd;
+  --eden-color-border: #dee2e6;
+  --eden-color-border-focus: #4c6ef5;
+  --eden-color-accent: #4c6ef5;
+  --eden-color-accent-hover: #364fc7;
+  --eden-color-danger: #fa5252;
+  --eden-color-success: #40c057;
+  --eden-color-warning: #fab005;
+  --eden-color-code-bg: #f1f3f5;
+  --eden-color-quote-bg: #f8f0fc;
+  --eden-color-quote-border: #be4bdb;
+  --eden-radius-sm: 4px;
+  --eden-radius-md: 8px;
+  --eden-radius-lg: 12px;
+  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --eden-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --eden-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --eden-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --eden-font-mono: 'SF Mono', 'Fira Code', Menlo, monospace;
+}
+
+[data-eden-theme='dark'],
+.eden-dark {
+  --eden-color-bg: #1a1b1e;
+  --eden-color-bg-secondary: #25262b;
+  --eden-color-bg-hover: #2c2e33;
+  --eden-color-bg-active: #373a40;
+  --eden-color-text: #c1c2c5;
+  --eden-color-text-secondary: #73757a;
+  --eden-color-text-placeholder: #5c5f66;
+  --eden-color-border: #2c2e33;
+  --eden-color-border-focus: #748ffc;
+  --eden-color-accent: #748ffc;
+  --eden-color-accent-hover: #5c7cfa;
+  --eden-color-danger: #ff6b6b;
+  --eden-color-success: #51cf66;
+  --eden-color-warning: #ffd43b;
+  --eden-color-code-bg: #2c2e33;
+  --eden-color-quote-bg: #2b2130;
+  --eden-color-quote-border: #cc5de8;
+  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --eden-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --eden-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   Transition for theme switching
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}

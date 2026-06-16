@@ -1,0 +1,112 @@
+/* SlashCommandPanel styles */
+
+.eden-slash-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  max-height: 400px;
+  background: var(--eden-color-bg, #ffffff);
+  border: 1px solid var(--eden-color-border, #dee2e6);
+  border-radius: var(--eden-radius-lg, 12px);
+  box-shadow: var(--eden-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.15));
+  z-index: 1001;
+  overflow: hidden;
+  animation: eden-slash-enter 0.15s ease-out;
+}
+
+@keyframes eden-slash-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.eden-slash-panel-header {
+  padding: var(--eden-spacing-sm, 8px);
+  border-bottom: 1px solid var(--eden-color-border, #dee2e6);
+}
+
+.eden-slash-search {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--eden-color-border, #dee2e6);
+  border-radius: var(--eden-radius-sm, 4px);
+  background: var(--eden-color-bg-secondary, #f8f9fa);
+  color: var(--eden-color-text, #212529);
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.eden-slash-search:focus {
+  border-color: var(--eden-color-accent, #4c6ef5);
+}
+
+.eden-slash-panel-list {
+  overflow-y: auto;
+  max-height: 340px;
+  padding: var(--eden-spacing-xs, 4px);
+}
+
+.eden-slash-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--eden-spacing-sm, 8px);
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--eden-radius-sm, 4px);
+  background: transparent;
+  color: var(--eden-color-text, #212529);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.1s;
+}
+
+.eden-slash-item:hover,
+.eden-slash-item-selected {
+  background: var(--eden-color-bg-hover, #f1f3f5);
+}
+
+.eden-slash-item-selected {
+  background: var(--eden-color-bg-active, #e9ecef);
+}
+
+.eden-slash-item-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--eden-color-bg-secondary, #f8f9fa);
+  border-radius: var(--eden-radius-sm, 4px);
+}
+
+.eden-slash-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eden-slash-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--eden-color-text, #212529);
+}
+
+.eden-slash-item-desc {
+  font-size: 12px;
+  color: var(--eden-color-text-secondary, #868e96);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

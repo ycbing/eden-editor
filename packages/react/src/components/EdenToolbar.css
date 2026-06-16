@@ -1,0 +1,62 @@
+/* EdenToolbar styles */
+
+.eden-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--eden-spacing-sm, 8px);
+  padding: var(--eden-spacing-xs, 4px) var(--eden-spacing-sm, 8px);
+  background: var(--eden-color-bg, #ffffff);
+  border: 1px solid var(--eden-color-border, #dee2e6);
+  border-radius: var(--eden-radius-md, 8px);
+  box-shadow: var(--eden-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+  z-index: 100;
+}
+
+.eden-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.eden-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--eden-radius-sm, 4px);
+  background: transparent;
+  color: var(--eden-color-text, #212529);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.eden-toolbar-btn:hover {
+  background: var(--eden-color-bg-hover, #f1f3f5);
+}
+
+.eden-toolbar-btn-active {
+  background: var(--eden-color-bg-active, #e9ecef);
+  color: var(--eden-color-accent, #4c6ef5);
+}
+
+.eden-toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Bubble variant */
+.eden-toolbar-bubble {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.eden-toolbar-bubble.eden-toolbar-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
