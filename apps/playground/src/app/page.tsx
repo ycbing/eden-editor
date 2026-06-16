@@ -22,6 +22,8 @@ import {
 import {
   ListNode,
   ListItemNode,
+  $createListNode,
+  $createListItemNode,
   INSERT_UNORDERED_LIST_COMMAND,
   INSERT_ORDERED_LIST_COMMAND,
 } from '@lexical/list';
@@ -1033,47 +1035,66 @@ export default function PlaygroundPage() {
       editorState: (editor: LexicalEditor) => {
         const root = $getRoot();
 
+        // H1 标题
+        const h1 = $createHeadingNode('h1');
+        h1.append($createTextNode('Welcome to Eden Editor'));
+        root.append(h1);
+
+        // 副标题
         const p1 = $createParagraphNode();
-        const t1 = $createTextNode('Welcome to Eden Editor');
-        t1.toggleFormat('bold');
-        p1.append(t1);
+        p1.append($createTextNode('An AI-native rich text editor built on Lexical. Start typing to explore the future of writing.'));
         root.append(p1);
 
+        root.append($createParagraphNode());
+
+        // H2 标题
+        const h2 = $createHeadingNode('h2');
+        h2.append($createTextNode('Quick Start'));
+        root.append(h2);
+
+        // 列表
+        const ul = $createListNode('bullet');
+        const li1 = $createListItemNode();
+        li1.append($createTextNode('Select text to see the floating toolbar'));
+        const li2 = $createListItemNode();
+        li2.append($createTextNode('Type / to open the command palette'));
+        const li3 = $createListItemNode();
+        li3.append($createTextNode('Use ⌘B, ⌘I, ⌘U for quick formatting'));
+        const li4 = $createListItemNode();
+        li4.append($createTextNode('Click the ✨ AI button to rewrite, polish, or translate'));
+        ul.append(li1, li2, li3, li4);
+        root.append(ul);
+
+        root.append($createParagraphNode());
+
+        // H2
+        const h2b = $createHeadingNode('h2');
+        h2b.append($createTextNode('Features'));
+        root.append(h2b);
+
+        // 引用
+        const quote = $createQuoteNode();
+        quote.append($createTextNode('Eden Editor is designed for developers who want AI-powered editing capabilities without the complexity of traditional editor frameworks.'));
+        root.append(quote);
+
+        root.append($createParagraphNode());
+
+        // 代码块
+        const code = $createCodeNode();
+        code.append($createTextNode('npm install @eden-ui/core @eden-ui/react-editor'));
+        root.append(code);
+
+        root.append($createParagraphNode());
+
+        // 段落带格式
         const p2 = $createParagraphNode();
-        p2.append($createTextNode(''));
+        const t2 = $createTextNode('Built with ');
+        p2.append(t2);
+        const t2b = $createTextNode('Lexical');
+        t2b.toggleFormat('code');
+        p2.append(t2b);
+        p2.append($createTextNode(', TypeScript, and ❤️'));
         root.append(p2);
-
-        const p3 = $createParagraphNode();
-        p3.append(
-          $createTextNode(
-            'An AI-native rich text editor built on Lexical. Start typing to explore...',
-          ),
-        );
-        root.append(p3);
-
-        const p4 = $createParagraphNode();
-        p4.append($createTextNode(''));
-        root.append(p4);
-
-        const p5 = $createParagraphNode();
-        const t5 = $createTextNode('Try these features:');
-        t5.toggleFormat('bold');
-        p5.append(t5);
-        root.append(p5);
-
-        const p6 = $createParagraphNode();
-        p6.append(
-          $createTextNode('Select text to see the floating toolbar'),
-        );
-        root.append(p6);
-
-        const p7 = $createParagraphNode();
-        p7.append($createTextNode('Type / to open the command palette'));
-        root.append(p7);
-
-        const p8 = $createParagraphNode();
-        p8.append($createTextNode('Use ⌘B, ⌘I, ⌘U for quick formatting'));
-        root.append(p8);
       },
     }),
     [],
@@ -1084,7 +1105,11 @@ export default function PlaygroundPage() {
       {/* Header */}
       <header className="eden-header">
         <div className="eden-header-left">
-          <span className="eden-logo">🌿</span>
+          <span className="eden-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89-.82L8 21l2-3c5-1 6-5 6-5s-2 2-5 2c1-3 3.5-5.5 6-6 2.5-.5 5-1 5-1s-2-2-5-2z"/>
+            </svg>
+          </span>
           <span className="eden-brand">Eden Editor</span>
         </div>
         <div className="eden-header-right">
@@ -1109,14 +1134,24 @@ export default function PlaygroundPage() {
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             }
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            )}
           </button>
           <button
             className="eden-header-btn"
             onClick={() => setShowApiInput(true)}
             title="AI Configuration"
           >
-            ⚙️
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
           </button>
         </div>
       </header>
