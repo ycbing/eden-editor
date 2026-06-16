@@ -1029,7 +1029,7 @@ function AIOverlay({
    Status Bar
    ============================================ */
 function StatusBar({ editorState }: { editorState: EditorState | null }) {
-  const [stats, setStats] = useState({ words: 0, paragraphs: 0 });
+  const [stats, setStats] = useState({ words: 0, chars: 0, paragraphs: 0 });
 
   useEffect(() => {
     if (!editorState) return;
@@ -1037,20 +1037,26 @@ function StatusBar({ editorState }: { editorState: EditorState | null }) {
       const root = $getRoot();
       const text = root.getTextContent();
       const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const chars = text.length;
       const paragraphs = root.getChildrenSize();
-      setStats({ words, paragraphs });
+      setStats({ words, chars, paragraphs });
     });
   }, [editorState]);
 
   return (
     <div className="eden-statusbar">
-      <span>{stats.words} words</span>
-      <span className="sep">·</span>
-      <span>{stats.paragraphs} paragraphs</span>
-      <span className="sep">·</span>
-      <span>⌘B bold</span>
-      <span className="sep">·</span>
-      <span>⌘I italic</span>
+      <div className="eden-statusbar-left">
+        <span>{stats.words} words</span>
+        <span className="sep">·</span>
+        <span>{stats.chars} chars</span>
+        <span className="sep">·</span>
+        <span>{stats.paragraphs} paragraphs</span>
+      </div>
+      <div className="eden-statusbar-right">
+        <span className="shortcuts-hint">⌘B bold · ⌘I italic · ⌘U underline</span>
+        <span className="sep">·</span>
+        <span className="version">Eden Editor v0.1.0</span>
+      </div>
     </div>
   );
 }
