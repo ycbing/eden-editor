@@ -1,5 +1,6 @@
 /* ============================================
    Eden Editor Playground — Global Styles
+   Novel.sh style — CSS Variables Theme System
    ============================================ */
 
 /* Reset */
@@ -9,525 +10,932 @@
   padding: 0;
 }
 
-/* Theme Variables */
-.playground-light {
-  --eden-color-bg: #ffffff;
-  --eden-color-bg-secondary: #f8f9fa;
-  --eden-color-bg-hover: #f1f3f5;
-  --eden-color-bg-active: #e9ecef;
-  --eden-color-text: #212529;
-  --eden-color-text-secondary: #868e96;
-  --eden-color-border: #dee2e6;
-  --eden-color-accent: #4c6ef5;
-  --eden-color-accent-hover: #364fc7;
-  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --eden-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --eden-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
-  --eden-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --eden-font-mono: 'SF Mono', 'Fira Code', Menlo, monospace;
-}
+/* ============================================
+   Light Theme (Notion-style)
+   ============================================ */
+[data-eden-theme="light"] {
+  --eden-bg: #ffffff;
+  --eden-bg-secondary: #f7f7f5;
+  --eden-bg-tertiary: #f0f0ee;
+  --eden-bg-hover: #efefef;
+  --eden-bg-active: #e8e8e6;
+  --eden-bg-overlay: rgba(255, 255, 255, 0.96);
 
-.playground-dark {
-  --eden-color-bg: #1a1b1e;
-  --eden-color-bg-secondary: #25262b;
-  --eden-color-bg-hover: #2c2e33;
-  --eden-color-bg-active: #373a40;
-  --eden-color-text: #c1c2c5;
-  --eden-color-text-secondary: #73757a;
-  --eden-color-border: #2c2e33;
-  --eden-color-accent: #748ffc;
-  --eden-color-accent-hover: #5c7cfa;
-  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --eden-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --eden-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
-}
+  --eden-text: #1a1a1a;
+  --eden-text-secondary: #6b6b6b;
+  --eden-text-tertiary: #9b9b9b;
+  --eden-text-placeholder: #b0b0b0;
 
-html, body {
-  height: 100%;
-  font-family: var(--eden-font-sans);
-  background: var(--eden-color-bg);
-  color: var(--eden-color-text);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  overflow: hidden;
+  --eden-border: #e5e5e3;
+  --eden-border-secondary: #eeeeec;
+
+  --eden-accent: #2383e2;
+  --eden-accent-hover: #1b6ec2;
+  --eden-accent-subtle: rgba(35, 131, 226, 0.08);
+  --eden-accent-text: #2383e2;
+
+  --eden-success: #0f7b6c;
+  --eden-warning: #d9730d;
+  --eden-danger: #e03e3e;
+
+  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --eden-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --eden-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --eden-shadow-floating: 0 4px 24px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+
+  --eden-radius-sm: 4px;
+  --eden-radius-md: 8px;
+  --eden-radius-lg: 12px;
+
+  --eden-toolbar-bg: #ffffff;
+  --eden-menu-bg: #ffffff;
+  --eden-statusbar-bg: rgba(247, 247, 245, 0.85);
+
+  --eden-code-bg: #f7f6f3;
+  --eden-code-text: #eb5757;
+  --eden-quote-border: #e0deda;
+  --eden-quote-bg: #f7f6f3;
+
+  --eden-ai-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --eden-ai-bg: #f8f7ff;
+  --eden-ai-border: #e8e5ff;
+
+  color-scheme: light;
 }
 
 /* ============================================
-   Layout
+   Dark Theme (Linear-style)
    ============================================ */
+[data-eden-theme="dark"] {
+  --eden-bg: #0a0a0f;
+  --eden-bg-secondary: #111118;
+  --eden-bg-tertiary: #18181f;
+  --eden-bg-hover: #1e1e28;
+  --eden-bg-active: #262630;
+  --eden-bg-overlay: rgba(16, 16, 24, 0.97);
 
-.playground-root {
+  --eden-text: #e8e8ed;
+  --eden-text-secondary: #8888a0;
+  --eden-text-tertiary: #5c5c72;
+  --eden-text-placeholder: #4a4a60;
+
+  --eden-border: #1e1e2a;
+  --eden-border-secondary: #16161f;
+
+  --eden-accent: #818cf8;
+  --eden-accent-hover: #6366f1;
+  --eden-accent-subtle: rgba(129, 140, 248, 0.1);
+  --eden-accent-text: #a5b4fc;
+
+  --eden-success: #34d399;
+  --eden-warning: #fbbf24;
+  --eden-danger: #f87171;
+
+  --eden-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --eden-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --eden-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --eden-shadow-floating: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  --eden-radius-sm: 4px;
+  --eden-radius-md: 8px;
+  --eden-radius-lg: 12px;
+
+  --eden-toolbar-bg: #16161e;
+  --eden-menu-bg: #14141c;
+  --eden-statusbar-bg: rgba(17, 17, 24, 0.85);
+
+  --eden-code-bg: #14141e;
+  --eden-code-text: #f87171;
+  --eden-quote-border: #2a2a3a;
+  --eden-quote-bg: #12121a;
+
+  --eden-ai-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+  --eden-ai-bg: #12121e;
+  --eden-ai-border: #2a2a40;
+
+  color-scheme: dark;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--eden-bg);
+  color: var(--eden-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ============================================
+   App Shell
+   ============================================ */
+.eden-app {
   display: flex;
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
 }
 
-.playground-header {
+/* ============================================
+   Header
+   ============================================ */
+.eden-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--eden-color-border);
-  background: var(--eden-color-bg);
-  z-index: 10;
+  height: 48px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--eden-border);
+  background: var(--eden-bg);
+  z-index: 20;
+  flex-shrink: 0;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
-.playground-header-left {
+.eden-header-left {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.playground-logo {
-  font-size: 24px;
-}
-
-.playground-title {
+.eden-logo {
   font-size: 18px;
-  font-weight: 700;
-  color: var(--eden-color-text);
+  line-height: 1;
 }
 
-.playground-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: var(--eden-color-accent);
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.playground-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.playground-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1px solid var(--eden-color-border);
-  border-radius: 6px;
-  background: var(--eden-color-bg);
-  color: var(--eden-color-text);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.playground-btn:hover {
-  background: var(--eden-color-bg-hover);
-}
-
-.playground-btn-primary {
-  background: var(--eden-color-accent);
-  color: #fff;
-  border-color: var(--eden-color-accent);
-}
-
-.playground-btn-primary:hover {
-  background: var(--eden-color-accent-hover);
-}
-
-.playground-btn-theme {
-  font-size: 18px;
-  padding: 4px 10px;
-}
-
-/* ============================================
-   Main Content — 3 Column Layout
-   ============================================ */
-
-.playground-main {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
-
-.playground-sidebar {
-  width: 240px;
-  border-right: 1px solid var(--eden-color-border);
-  background: var(--eden-color-bg-secondary);
-  padding: 20px 16px;
-  overflow-y: auto;
-  flex-shrink: 0;
-}
-
-.playground-sidebar-section {
-  margin-bottom: 24px;
-}
-
-.playground-sidebar-section h3 {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--eden-color-text-secondary);
-  margin-bottom: 12px;
-}
-
-.playground-feature-list {
-  list-style: none;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.playground-shortcut {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--eden-color-text-secondary);
-  margin-bottom: 6px;
-}
-
-.playground-shortcut kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 6px;
-  background: var(--eden-color-bg);
-  border: 1px solid var(--eden-color-border);
-  border-radius: 4px;
-  font-family: var(--eden-font-mono);
-  font-size: 11px;
-  color: var(--eden-color-text);
-}
-
-/* ============================================
-   Editor Area
-   ============================================ */
-
-.playground-editor-container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  overflow-y: auto;
-  padding: 32px 24px;
-}
-
-.playground-editor {
-  width: 100%;
-  max-width: 720px;
-  min-height: 500px;
-  padding: 32px;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--eden-color-text);
-  outline: none;
-  border-radius: 8px;
-}
-
-.playground-editor:focus {
-  box-shadow: inset 0 0 0 1px var(--eden-color-border);
-}
-
-/* Lexical node styles */
-.playground-editor .eden-h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 24px 0 8px;
-  line-height: 1.3;
-}
-
-.playground-editor .eden-h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 20px 0 6px;
-  line-height: 1.4;
-}
-
-.playground-editor .eden-h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin: 16px 0 4px;
-  line-height: 1.4;
-}
-
-.playground-editor .eden-quote {
-  border-left: 3px solid #be4bdb;
-  background: #f8f0fc;
-  padding: 8px 16px;
-  margin: 8px 0;
-  border-radius: 0 4px 4px 0;
-  font-style: italic;
-}
-
-.playground-dark .playground-editor .eden-quote {
-  background: #2b2130;
-  border-left-color: #cc5de8;
-}
-
-.playground-editor .eden-code {
-  background: var(--eden-color-bg-secondary);
-  font-family: var(--eden-font-mono);
-  font-size: 0.875rem;
-  padding: 12px 16px;
-  border-radius: 4px;
-  margin: 8px 0;
-  line-height: 1.5;
-  overflow-x: auto;
-}
-
-.playground-editor .eden-ol {
-  list-style-type: decimal;
-  padding-left: 24px;
-  margin: 4px 0;
-}
-
-.playground-editor .eden-ul {
-  list-style-type: disc;
-  padding-left: 24px;
-  margin: 4px 0;
-}
-
-.playground-editor .eden-li {
-  margin: 2px 0;
-}
-
-.playground-editor .eden-bold { font-weight: 700; }
-.playground-editor .eden-italic { font-style: italic; }
-.playground-editor .eden-underline { text-decoration: underline; }
-.playground-editor .eden-strikethrough { text-decoration: line-through; }
-
-.playground-editor .eden-inline-code {
-  background: var(--eden-color-bg-secondary);
-  font-family: var(--eden-font-mono);
-  font-size: 0.9em;
-  padding: 2px 4px;
-  border-radius: 3px;
-}
-
-.playground-editor p {
-  margin: 4px 0;
-}
-
-/* ============================================
-   AI Panel
-   ============================================ */
-
-.playground-ai-panel {
-  width: 280px;
-  border-left: 1px solid var(--eden-color-border);
-  background: var(--eden-color-bg-secondary);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.playground-ai-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px;
-  font-weight: 600;
+.eden-brand {
   font-size: 14px;
-  border-bottom: 1px solid var(--eden-color-border);
+  font-weight: 600;
+  color: var(--eden-text);
+  letter-spacing: -0.3px;
 }
 
-.playground-ai-body {
-  flex: 1;
-  padding: 16px;
-  overflow-y: auto;
-}
-
-.playground-ai-empty {
-  text-align: center;
-  padding: 40px 16px;
-  color: var(--eden-color-text-secondary);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.playground-ai-empty .playground-btn {
-  margin-top: 12px;
-}
-
-.playground-ai-hint {
-  font-size: 12px;
-  color: var(--eden-color-text-secondary);
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.playground-ai-commands {
+.eden-header-right {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 4px;
 }
 
-.playground-ai-cmd {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--eden-color-text);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s;
-  text-align: left;
-}
-
-.playground-ai-cmd:hover {
-  background: var(--eden-color-bg-hover);
-}
-
-/* ============================================
-   Modal
-   ============================================ */
-
-.playground-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  animation: fadeIn 0.15s;
-}
-
-.playground-modal-content {
-  background: var(--eden-color-bg);
-  border: 1px solid var(--eden-color-border);
-  border-radius: 12px;
-  padding: 24px;
-  width: 90%;
-  max-width: 420px;
-  box-shadow: var(--eden-shadow-lg);
-}
-
-.playground-modal-content h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.playground-modal-content p {
-  font-size: 13px;
-  color: var(--eden-color-text-secondary);
-  margin-bottom: 16px;
-  line-height: 1.5;
-}
-
-.playground-input-group {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.playground-input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid var(--eden-color-border);
-  border-radius: 6px;
-  background: var(--eden-color-bg-secondary);
-  color: var(--eden-color-text);
-  font-size: 13px;
-  outline: none;
-}
-
-.playground-input:focus {
-  border-color: var(--eden-color-accent);
-}
-
-.playground-hint {
-  font-size: 11px !important;
-  margin-bottom: 0 !important;
-}
-
-/* ============================================
-   Footer
-   ============================================ */
-
-.playground-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 24px;
-  font-size: 12px;
-  color: var(--eden-color-text-secondary);
-  border-top: 1px solid var(--eden-color-border);
-  background: var(--eden-color-bg);
-}
-
-.playground-footer a {
-  color: var(--eden-color-accent);
-  text-decoration: none;
-}
-
-.playground-footer a:hover {
-  text-decoration: underline;
-}
-
-/* ============================================
-   Toolbar
-   ============================================ */
-
-.playground-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 12px;
-  margin-bottom: 8px;
-  background: var(--eden-color-bg);
-  border: 1px solid var(--eden-color-border);
-  border-radius: 6px;
-}
-
-.playground-toolbar-btn {
+.eden-header-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--eden-radius-sm);
   background: transparent;
-  color: var(--eden-color-text);
+  color: var(--eden-text-secondary);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.eden-header-btn:hover {
+  background: var(--eden-bg-hover);
+  color: var(--eden-text);
+}
+
+.eden-word-count {
+  font-size: 12px;
+  color: var(--eden-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px;
+}
+
+/* ============================================
+   Editor Area
+   ============================================ */
+.eden-editor-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px 80px;
+}
+
+.eden-editor-inner {
+  width: 100%;
+  max-width: 860px;
+  position: relative;
+}
+
+.eden-editor {
+  min-height: 60vh;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--eden-text);
+  caret-color: var(--eden-accent);
+  transition: color 0.2s;
+}
+
+.eden-editor:focus {
+  outline: none;
+}
+
+/* Placeholder */
+.eden-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--eden-text-placeholder);
+  font-size: 16px;
+  line-height: 1.75;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================
+   Lexical Node Styles
+   ============================================ */
+.eden-editor p {
+  margin: 2px 0;
+}
+
+.eden-editor .eden-h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 28px 0 4px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.eden-editor .eden-h2 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  margin: 22px 0 4px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.eden-editor .eden-h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 18px 0 2px;
+  line-height: 1.4;
+}
+
+.eden-editor .eden-quote {
+  border-left: 3px solid var(--eden-accent);
+  background: var(--eden-quote-bg);
+  padding: 4px 16px;
+  margin: 8px 0;
+  border-radius: 0 var(--eden-radius-sm) var(--eden-radius-sm) 0;
+  color: var(--eden-text-secondary);
+}
+
+.eden-editor .eden-code {
+  background: var(--eden-code-bg);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.875rem;
+  padding: 16px 20px;
+  border-radius: var(--eden-radius-md);
+  margin: 8px 0;
+  line-height: 1.6;
+  overflow-x: auto;
+  border: 1px solid var(--eden-border-secondary);
+}
+
+.eden-editor .eden-ol {
+  list-style-type: decimal;
+  padding-left: 24px;
+  margin: 4px 0;
+}
+
+.eden-editor .eden-ul {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin: 4px 0;
+}
+
+.eden-editor .eden-li {
+  margin: 2px 0;
+}
+
+.eden-editor .eden-bold { font-weight: 650; }
+.eden-editor .eden-italic { font-style: italic; }
+.eden-editor .eden-underline { text-decoration: underline; }
+.eden-editor .eden-strikethrough { text-decoration: line-through; }
+
+.eden-editor .eden-inline-code {
+  background: var(--eden-code-bg);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.875em;
+  padding: 2px 6px;
+  border-radius: var(--eden-radius-sm);
+  color: var(--eden-code-text);
+}
+
+.eden-editor .Edelayer-horizontal-rule {
+  border: none;
+  border-top: 1px solid var(--eden-border);
+  margin: 16px 0;
+}
+
+/* ============================================
+   Floating Toolbar
+   ============================================ */
+.eden-floating-toolbar {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px;
+  background: var(--eden-toolbar-bg);
+  border: 1px solid var(--eden-border);
+  border-radius: var(--eden-radius-md);
+  box-shadow: var(--eden-shadow-floating);
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.eden-floating-toolbar.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.eden-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--eden-border);
+  margin: 0 3px;
+}
+
+.eden-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--eden-radius-sm);
+  background: transparent;
+  color: var(--eden-text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.1s, color 0.1s;
+  white-space: nowrap;
+}
+
+.eden-toolbar-btn:hover {
+  background: var(--eden-bg-hover);
+  color: var(--eden-text);
+}
+
+.eden-toolbar-btn.active {
+  background: var(--eden-accent-subtle);
+  color: var(--eden-accent);
+}
+
+.eden-toolbar-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.eden-toolbar-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--eden-radius-sm);
+  background: var(--eden-accent-subtle);
+  color: var(--eden-accent);
+  cursor: pointer;
+  font-size: 13px;
   font-weight: 600;
   transition: background-color 0.15s;
 }
 
-.playground-toolbar-btn:hover {
-  background: var(--eden-color-bg-hover);
+.eden-toolbar-ai-btn:hover {
+  background: var(--eden-accent);
+  color: #fff;
 }
 
 /* ============================================
-   Animations
+   AI Command Menu (from toolbar)
    ============================================ */
+.eden-ai-menu {
+  position: fixed;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--eden-menu-bg);
+  border: 1px solid var(--eden-border);
+  border-radius: var(--eden-radius-md);
+  box-shadow: var(--eden-shadow-floating);
+  z-index: 60;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.eden-ai-menu.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.eden-ai-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--eden-radius-sm);
+  background: transparent;
+  color: var(--eden-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.1s;
+}
+
+.eden-ai-menu-item:hover,
+.eden-ai-menu-item.selected {
+  background: var(--eden-bg-hover);
+}
+
+.eden-ai-menu-item .ai-icon {
+  font-size: 14px;
+}
+
+/* ============================================
+   Slash Command Panel
+   ============================================ */
+.eden-slash-menu {
+  position: fixed;
+  width: 320px;
+  max-height: 380px;
+  display: flex;
+  flex-direction: column;
+  background: var(--eden-menu-bg);
+  border: 1px solid var(--eden-border);
+  border-radius: var(--eden-radius-lg);
+  box-shadow: var(--eden-shadow-floating);
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eden-slash-menu.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.eden-slash-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--eden-border-secondary);
+}
+
+.eden-slash-search-icon {
+  color: var(--eden-text-tertiary);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.eden-slash-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--eden-text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.eden-slash-search input::placeholder {
+  color: var(--eden-text-placeholder);
+}
+
+.eden-slash-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.eden-slash-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--eden-text-tertiary);
+  padding: 8px 12px 4px;
+}
+
+.eden-slash-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--eden-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.1s;
+}
+
+.eden-slash-item:hover,
+.eden-slash-item.selected {
+  background: var(--eden-bg-hover);
+}
+
+.eden-slash-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--eden-radius-sm);
+  background: var(--eden-bg-tertiary);
+  border: 1px solid var(--eden-border-secondary);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.eden-slash-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.eden-slash-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--eden-text);
+}
+
+.eden-slash-item-desc {
+  font-size: 11px;
+  color: var(--eden-text-tertiary);
+  margin-top: 1px;
+}
+
+/* ============================================
+   AI Overlay
+   ============================================ */
+.eden-ai-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 90vw;
+  background: var(--eden-bg-overlay);
+  border-left: 1px solid var(--eden-border);
+  box-shadow: var(--eden-shadow-lg);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eden-ai-overlay.visible {
+  transform: translateX(0);
+}
+
+.eden-ai-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--eden-border);
+  flex-shrink: 0;
+}
+
+.eden-ai-overlay-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.eden-ai-overlay-title .ai-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--eden-accent);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.eden-ai-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--eden-radius-sm);
+  background: transparent;
+  color: var(--eden-text-secondary);
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.15s;
+}
+
+.eden-ai-close-btn:hover {
+  background: var(--eden-bg-hover);
+}
+
+.eden-ai-overlay-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.eden-ai-prompt-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--eden-text-tertiary);
+  margin-bottom: 8px;
+}
+
+.eden-ai-prompt-box {
+  padding: 10px 14px;
+  background: var(--eden-bg-tertiary);
+  border: 1px solid var(--eden-border-secondary);
+  border-radius: var(--eden-radius-md);
+  font-size: 13px;
+  color: var(--eden-text-secondary);
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.eden-ai-output-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--eden-text-tertiary);
+  margin-bottom: 8px;
+}
+
+.eden-ai-output {
+  flex: 1;
+  padding: 16px;
+  background: var(--eden-bg-secondary);
+  border: 1px solid var(--eden-border-secondary);
+  border-radius: var(--eden-radius-md);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--eden-text);
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 120px;
+}
+
+.eden-ai-output .cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--eden-accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.eden-ai-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+  flex-shrink: 0;
+}
+
+.eden-ai-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--eden-border);
+  border-radius: var(--eden-radius-md);
+  background: var(--eden-bg);
+  color: var(--eden-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.eden-ai-action-btn:hover {
+  background: var(--eden-bg-hover);
+}
+
+.eden-ai-action-btn.primary {
+  background: var(--eden-accent);
+  color: #fff;
+  border-color: var(--eden-accent);
+}
+
+.eden-ai-action-btn.primary:hover {
+  background: var(--eden-accent-hover);
+}
+
+/* ============================================
+   Status Bar
+   ============================================ */
+.eden-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 20px;
+  background: var(--eden-statusbar-bg);
+  border-top: 1px solid var(--eden-border-secondary);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  flex-shrink: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.eden-statusbar span {
+  font-size: 11px;
+  color: var(--eden-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.eden-statusbar .sep {
+  opacity: 0.3;
+}
+
+/* ============================================
+   API Key Modal
+   ============================================ */
+.eden-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.15s ease;
+}
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
+.eden-modal {
+  background: var(--eden-bg);
+  border: 1px solid var(--eden-border);
+  border-radius: var(--eden-radius-lg);
+  padding: 24px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: var(--eden-shadow-lg);
+  animation: modalSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlide {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.eden-modal h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.eden-modal p {
+  font-size: 13px;
+  color: var(--eden-text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.eden-input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.eden-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--eden-border);
+  border-radius: var(--eden-radius-md);
+  background: var(--eden-bg-secondary);
+  color: var(--eden-text);
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.eden-input:focus {
+  border-color: var(--eden-accent);
+}
+
+.eden-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border: none;
+  border-radius: var(--eden-radius-md);
+  background: var(--eden-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.eden-modal-btn:hover {
+  background: var(--eden-accent-hover);
+}
+
+.eden-modal-hint {
+  font-size: 11px !important;
+  color: var(--eden-text-tertiary) !important;
+  margin-bottom: 0 !important;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--eden-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--eden-text-tertiary);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection {
+  background: var(--eden-accent-subtle);
+  color: inherit;
+}
+
 /* ============================================
    Responsive
    ============================================ */
+@media (max-width: 768px) {
+  .eden-editor-wrapper {
+    padding: 24px 16px 60px;
+  }
 
-@media (max-width: 900px) {
-  .playground-sidebar { display: none; }
-  .playground-ai-panel { display: none; }
-}
+  .eden-slash-menu {
+    width: calc(100vw - 32px);
+    left: 16px !important;
+  }
 
-@media (max-width: 600px) {
-  .playground-header { padding: 8px 12px; }
-  .playground-editor-container { padding: 16px 8px; }
-  .playground-editor { padding: 16px; }
+  .eden-ai-overlay {
+    width: 100%;
+    max-width: 100%;
+  }
 }
