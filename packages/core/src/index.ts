@@ -19,6 +19,9 @@ export { ListNode, ListItemNode } from './nodes/ListNode';
 export { CodeNode } from './nodes/CodeNode';
 export { QuoteNode } from './nodes/QuoteNode';
 export { HorizontalRuleNode } from './nodes/HorizontalRuleNode';
+export { CalloutNode, $createCalloutNode, $isCalloutNode } from './nodes/CalloutNode';
+export { ToggleNode, $createToggleNode, $isToggleNode } from './nodes/ToggleNode';
+export { CodeBlockNode, $createCodeBlockNode, $isCodeBlockNode } from './nodes/CodeBlockNode';
 
 // Commands
 export { toggleBold, toggleItalic, toggleUnderline, toggleStrikethrough } from './commands/formatCommands';

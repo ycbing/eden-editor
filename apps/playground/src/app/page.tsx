@@ -30,6 +30,18 @@ import {
 import { CodeNode, $createCodeNode } from '@lexical/code';
 import { HorizontalRuleNode, INSERT_HORIZONTAL_RULE_COMMAND } from '@lexical/react/LexicalHorizontalRuleNode';
 import {
+  CalloutNode as EdenCalloutNode,
+  $createCalloutNode,
+} from '@eden-ui/core';
+import {
+  ToggleNode as EdenToggleNode,
+  $createToggleNode,
+} from '@eden-ui/core';
+import {
+  CodeBlockNode as EdenCodeBlockNode,
+  $createCodeBlockNode,
+} from '@eden-ui/core';
+import {
   LexicalEditor,
   EditorState,
   FORMAT_TEXT_COMMAND,
@@ -81,7 +93,7 @@ function createSlashCommands(
     {
       icon: 'paragraph',
       name: 'Paragraph',
-      description: 'Plain text block',
+      description: '纯文本段落',
       group: 'blocks',
       keywords: ['text', 'paragraph', 'p'],
       action: (editor) => {
@@ -96,7 +108,7 @@ function createSlashCommands(
     {
       icon: 'h1',
       name: 'Heading 1',
-      description: 'Large section heading',
+      description: '大标题',
       group: 'blocks',
       keywords: ['h1', 'heading', 'title', 'large'],
       action: (editor) => {
@@ -138,7 +150,7 @@ function createSlashCommands(
     {
       icon: 'h3',
       name: 'Heading 3',
-      description: 'Small section heading',
+      description: '小标题',
       group: 'blocks',
       keywords: ['h3', 'heading', 'small'],
       action: (editor) => {
@@ -159,7 +171,7 @@ function createSlashCommands(
     {
       icon: 'bullet',
       name: 'Bullet List',
-      description: 'Unordered list',
+      description: '无序列表',
       group: 'blocks',
       keywords: ['ul', 'bullet', 'unordered', 'list'],
       action: (editor) => {
@@ -169,7 +181,7 @@ function createSlashCommands(
     {
       icon: 'numbered',
       name: 'Numbered List',
-      description: 'Ordered list',
+      description: '有序列表',
       group: 'blocks',
       keywords: ['ol', 'number', 'ordered', 'list'],
       action: (editor) => {
@@ -179,7 +191,7 @@ function createSlashCommands(
     {
       icon: 'code',
       name: 'Code Block',
-      description: 'Code snippet',
+      description: '代码块',
       group: 'blocks',
       keywords: ['code', 'pre', 'snippet', 'monospace'],
       action: (editor) => {
@@ -194,7 +206,7 @@ function createSlashCommands(
     {
       icon: 'quote',
       name: 'Quote',
-      description: 'Blockquote',
+      description: '引用块',
       group: 'blocks',
       keywords: ['quote', 'blockquote', 'cite'],
       action: (editor) => {
@@ -209,7 +221,7 @@ function createSlashCommands(
     {
       icon: 'divider',
       name: 'Divider',
-      description: 'Horizontal line',
+      description: '分割线',
       group: 'blocks',
       keywords: ['hr', 'divider', 'line', 'horizontal', 'separator'],
       action: (editor) => {
@@ -217,36 +229,132 @@ function createSlashCommands(
       },
     },
     {
+      icon: 'callout',
+      name: 'Callout',
+      description: '提示块（带图标和背景色）',
+      group: 'blocks',
+      keywords: ['callout', 'highlight', 'tip', 'note', 'info'],
+      action: (editor) => {
+        editor.update(() => {
+          const selection = $getSelection();
+          if ($isRangeSelection(selection)) {
+            const calloutNode = $createCalloutNode('💡', 'info');
+            selection.insertNodes([calloutNode]);
+          }
+        });
+      },
+    },
+    {
+      icon: 'toggle',
+      name: 'Toggle',
+      description: '可折叠内容块',
+      group: 'blocks',
+      keywords: ['toggle', 'accordion', 'collapse', 'fold', 'expand'],
+      action: (editor) => {
+        editor.update(() => {
+          const selection = $getSelection();
+          if ($isRangeSelection(selection)) {
+            const toggleNode = $createToggleNode(true);
+            selection.insertNodes([toggleNode]);
+          }
+        });
+      },
+    },
+    {
+      icon: 'code-block',
+      name: 'Code Block (lang)',
+      description: '带语言标签的代码块',
+      group: 'blocks',
+      keywords: ['code', 'language', 'syntax', 'snippet', 'programming'],
+      action: (editor) => {
+        editor.update(() => {
+          const selection = $getSelection();
+          if ($isRangeSelection(selection)) {
+            const codeBlockNode = $createCodeBlockNode('javascript');
+            selection.insertNodes([codeBlockNode]);
+          }
+        });
+      },
+    },
+    {
       icon: 'ai',
-      name: 'AI Continue',
-      description: 'Continue writing with AI',
+      name: 'AI 续写',
+      description: 'AI 继续写作',
       group: 'ai',
       keywords: ['continue', 'ai', 'write', 'more'],
       action: () => { onAICommand?.('continue'); },
     },
     {
       icon: 'ai',
-      name: 'AI Rewrite',
-      description: 'Rewrite selection with AI',
+      name: 'AI 改写',
+      description: 'AI 改写选中内容',
       group: 'ai',
       keywords: ['rewrite', 'ai', 'rephrase'],
       action: () => { onAICommand?.('rewrite'); },
     },
     {
       icon: 'ai',
-      name: 'AI Polish',
-      description: 'Fix grammar & improve clarity',
+      name: 'AI 润色',
+      description: '修正语法、提升表达',
       group: 'ai',
       keywords: ['polish', 'ai', 'grammar', 'fix', 'improve'],
       action: () => { onAICommand?.('polish'); },
     },
     {
       icon: 'ai',
-      name: 'AI Translate',
-      description: 'Translate to another language',
+      name: 'AI 翻译 (English)',
+      description: '翻译为英文',
       group: 'ai',
-      keywords: ['translate', 'ai', 'language'],
-      action: () => { onAICommand?.('translate'); },
+      keywords: ['translate', 'english', 'en'],
+      action: () => { onAICommand?.('translate-en'); },
+    },
+    {
+      icon: 'ai',
+      name: 'AI 翻译 (中文)',
+      description: '翻译为中文',
+      group: 'ai',
+      keywords: ['translate', 'chinese', 'zh', '中文'],
+      action: () => { onAICommand?.('translate-zh'); },
+    },
+    {
+      icon: 'ai',
+      name: 'AI 总结',
+      description: '生成内容摘要',
+      group: 'ai',
+      keywords: ['summarize', 'ai', 'summary', 'abstract'],
+      action: () => { onAICommand?.('summarize'); },
+    },
+    {
+      icon: 'ai',
+      name: 'AI 扩写',
+      description: '扩写选中内容',
+      group: 'ai',
+      keywords: ['expand', 'ai', 'elaborate', 'extend'],
+      action: () => { onAICommand?.('expand'); },
+    },
+    {
+      icon: 'ai',
+      name: 'AI 正式语气',
+      description: '转换为正式商务语气',
+      group: 'ai',
+      keywords: ['tone', 'formal', 'professional', 'ai'],
+      action: () => { onAICommand?.('tone-formal'); },
+    },
+    {
+      icon: 'ai',
+      name: 'AI 随意语气',
+      description: '转换为轻松友好的语气',
+      group: 'ai',
+      keywords: ['tone', 'casual', 'friendly', 'ai'],
+      action: () => { onAICommand?.('tone-casual'); },
+    },
+    {
+      icon: 'ai',
+      name: 'AI 学术语气',
+      description: '转换为学术研究语气',
+      group: 'ai',
+      keywords: ['tone', 'academic', 'scholarly', 'ai'],
+      action: () => { onAICommand?.('tone-academic'); },
     },
   ];
 }
@@ -427,6 +535,23 @@ const SlashCommandIcons: Record<string, () => React.ReactNode> = {
       <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
     </svg>
   ),
+  callout: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+      <path d="M9 18h6"/><path d="M10 22h4"/>
+    </svg>
+  ),
+  toggle: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+    </svg>
+  ),
+  'code-block': () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      <path d="M14 4l-2 2"/><path d="M14 20l-2-2"/>
+    </svg>
+  ),
 };
 
 /* ============================================
@@ -572,11 +697,15 @@ function FloatingToolbar({
   );
 
   const aiCommands = [
-    { cmd: 'rewrite', label: 'Rewrite' },
-    { cmd: 'polish', label: 'Polish' },
-    { cmd: 'translate', label: 'Translate' },
-    { cmd: 'expand', label: 'Expand' },
-    { cmd: 'summarize', label: 'Summarize' },
+    { cmd: 'rewrite', label: '改写' },
+    { cmd: 'polish', label: '润色' },
+    { cmd: 'translate-en', label: '翻译(英文)' },
+    { cmd: 'translate-zh', label: '翻译(中文)' },
+    { cmd: 'expand', label: '扩写' },
+    { cmd: 'summarize', label: '摘要' },
+    { cmd: 'tone-formal', label: '正式语气' },
+    { cmd: 'tone-casual', label: '随意语气' },
+    { cmd: 'tone-academic', label: '学术语气' },
   ];
 
   return (
@@ -885,8 +1014,13 @@ function AIOverlay({
       rewrite: `请改写以下文本，保持原意但用不同的表达方式，使文字更加流畅自然：\n\n${selectedText}`,
       polish: `请润色以下文本，修正语法错误并提升表达质量和可读性：\n\n${selectedText}`,
       translate: `请将以下文本翻译成英文，保持原文的语气和风格：\n\n${selectedText}`,
+      'translate-en': `请将以下文本翻译成英文，保持原文的语气和风格：\n\n${selectedText}`,
+      'translate-zh': `请将以下文本翻译成中文，保持原文的语气和风格：\n\n${selectedText}`,
       expand: `请扩写以下文本，添加更多细节、例子和论据支持：\n\n${selectedText}`,
       summarize: `请总结以下文本的核心要点：\n\n${selectedText}`,
+      'tone-formal': `请将以下文本改写为正式、专业的语气，适合商务或正式场合：\n\n${selectedText}`,
+      'tone-casual': `请将以下文本改写为轻松、友好的语气，适合博客或社交媒体：\n\n${selectedText}`,
+      'tone-academic': `请将以下文本改写为学术、研究语气，使用规范的学术表达：\n\n${selectedText}`,
     };
 
     const systemPrompt = 'You are a helpful writing assistant. Respond in the same language as the user input unless asked to translate.';
@@ -974,8 +1108,13 @@ function AIOverlay({
     rewrite: 'Rewriting text',
     polish: 'Polishing text',
     translate: 'Translating text',
+    'translate-en': 'Translating to English',
+    'translate-zh': 'Translating to Chinese',
     expand: 'Expanding text',
     summarize: 'Summarizing text',
+    'tone-formal': 'Applying formal tone',
+    'tone-casual': 'Applying casual tone',
+    'tone-academic': 'Applying academic tone',
   };
 
   return (
@@ -1160,6 +1299,9 @@ export default function PlaygroundPage() {
         ListItemNode,
         CodeNode,
         HorizontalRuleNode,
+        EdenCalloutNode,
+        EdenToggleNode,
+        EdenCodeBlockNode,
       ],
       onError: (error: Error) => console.error('Lexical error:', error),
       editorState: (editor: LexicalEditor) => {

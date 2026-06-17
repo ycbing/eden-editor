@@ -97,4 +97,69 @@ export const builtInCommands: AICommand[] = [
     systemPrompt:
       'You are a summarization expert. Create a concise summary that captures all key points. Be brief but complete.',
   }),
+
+  createStreamingCommand({
+    key: 'translate-en',
+    label: 'Translate to English',
+    description: 'Translate selected text to English',
+    icon: 'globe',
+    category: 'translate',
+    requiresSelection: true,
+    promptTemplate:
+      'Translate the following text to English, preserving the original tone and style:\n\n{{selectedText}}',
+    systemPrompt:
+      'You are a professional translator. Provide accurate, natural translations to English. Preserve the original tone and style.',
+  }),
+
+  createStreamingCommand({
+    key: 'translate-zh',
+    label: 'Translate to Chinese',
+    description: 'Translate selected text to Chinese',
+    icon: 'globe',
+    category: 'translate',
+    requiresSelection: true,
+    promptTemplate:
+      'Translate the following text to Chinese (中文), preserving the original tone and style:\n\n{{selectedText}}',
+    systemPrompt:
+      'You are a professional translator. Provide accurate, natural translations to Chinese. Preserve the original tone and style.',
+  }),
+
+  createStreamingCommand({
+    key: 'tone-formal',
+    label: 'Formal Tone',
+    description: 'Rewrite text in a formal, professional tone',
+    icon: 'pencil',
+    category: 'rewrite',
+    requiresSelection: true,
+    promptTemplate:
+      'Rewrite the following text in a formal, professional tone suitable for business or academic contexts:\n\n{{selectedText}}',
+    systemPrompt:
+      'You are a professional editor. Rewrite the text in a formal, professional tone. Use appropriate business/academic language while keeping the meaning intact.',
+  }),
+
+  createStreamingCommand({
+    key: 'tone-casual',
+    label: 'Casual Tone',
+    description: 'Rewrite text in a casual, friendly tone',
+    icon: 'pencil',
+    category: 'rewrite',
+    requiresSelection: true,
+    promptTemplate:
+      'Rewrite the following text in a casual, friendly tone suitable for blogs or social media:\n\n{{selectedText}}',
+    systemPrompt:
+      'You are a professional editor. Rewrite the text in a casual, conversational tone. Make it feel friendly and approachable while keeping the meaning intact.',
+  }),
+
+  createStreamingCommand({
+    key: 'tone-academic',
+    label: 'Academic Tone',
+    description: 'Rewrite text in an academic, scholarly tone',
+    icon: 'pencil',
+    category: 'rewrite',
+    requiresSelection: true,
+    promptTemplate:
+      'Rewrite the following text in an academic, scholarly tone with proper terminology and structure:\n\n{{selectedText}}',
+    systemPrompt:
+      'You are a professional academic editor. Rewrite the text in a scholarly, academic tone. Use appropriate terminology and formal structure while keeping the meaning intact.',
+  }),
 ];
